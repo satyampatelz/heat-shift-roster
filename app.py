@@ -232,6 +232,8 @@ if "up_status" not in st.session_state:
     st.session_state.up_status = ""
 if "up_file_name" not in st.session_state:
     st.session_state.up_file_name = ""
+if "up_bad_rows" not in st.session_state:
+    st.session_state.up_bad_rows = []
 if "up_key" not in st.session_state:
     st.session_state.up_key = 0
 if "live_place" not in st.session_state:
@@ -397,6 +399,7 @@ if st.session_state.show_upload:
         st.session_state.up_site = None
         st.session_state.up_status = ""
         st.session_state.up_file_name = ""
+        st.session_state.up_bad_rows = []
         st.session_state.up_key += 1
         st.rerun()
     # file aayi to padho
@@ -408,6 +411,7 @@ if st.session_state.show_upload:
             st.session_state.up_crew = None
             st.session_state.up_tasks = None
             st.session_state.up_site = None
+            st.session_state.up_bad_rows = parsed.get("bad_rows", [])
         else:
             st.session_state.up_crew = pd.DataFrame(parsed["crew"])
             if len(parsed["task_names"]) >= 2:
@@ -419,6 +423,7 @@ if st.session_state.show_upload:
             else:
                 st.session_state.up_tasks = demo_tasks.copy()
             st.session_state.up_site = parsed["name"]
+            st.session_state.up_bad_rows = parsed.get("bad_rows", [])
             msg = (f'Loaded "{parsed["name"]}" — {len(parsed["crew"])} workers, '
                    f'{len(st.session_state.up_tasks)} tasks. The risk list and roster below are now for this site.')
             heat_n = sum(1 for w in parsed["crew"] if w["heat_illness"])
@@ -430,6 +435,12 @@ if st.session_state.show_upload:
             st.session_state.up_status = msg
     if st.session_state.up_status:
         st.success(st.session_state.up_status)
+    # kharab rows — kaunsi row, kya likha tha, kyu nahi chali
+    if st.session_state.get("up_bad_rows"):
+        st.warning(f"{len(st.session_state.up_bad_rows)} row(s) could not be read — fix them and upload again:")
+        bad_df = pd.DataFrame(st.session_state.up_bad_rows)
+        bad_df.columns = ["Row", "Row text", "Reason"]
+        st.dataframe(bad_df, hide_index=True, use_container_width=True)
 
 # kaunsi crew aur tasks use karni hai — upload wali ya demo
 if st.session_state.up_crew is not None:

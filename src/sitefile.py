@@ -114,17 +114,18 @@ def parse_csv_text(text):
 
 
 # rows se workers aur tasks nikalo — header wala ya positional, dono
+# kharab row ko reason ke saath bad_rows me rakho — chupchaap skip nahi
 def parse_site_rows(rows, fallback_name="My site"):
     name = fallback_name
     crew = []
     task_types = []
     task_hours = []
     task_names = []
-    bad = 0
+    bad_rows = []
     w_map = None
     t_map = None
     section = "worker"
-    for r in rows:
+    for row_no, r in enumerate(rows, start=1):
         # har cell ko string banao, khaali jagah hatao
         cells = [str(x if x is not None else "").strip() for x in r]
         first = cells[0].lower() if cells else ""
@@ -185,7 +186,15 @@ def parse_site_rows(rows, fallback_name="My site"):
                 task_hours.append(hrs)
                 task_names.append(tname)
             elif tname:
-                bad += 1
+                # task ka naam hai par hours galat — reason likh ke rakho
+                if hrs is None:
+                    reason = "hours missing or not a number"
+                elif not 1 <= hrs <= 10:
+                    reason = "hours must be 1-10"
+                else:
+                    reason = "too many tasks (max 20)"
+                bad_rows.append({"row": row_no, "text": ", ".join(body),
+                                 "reason": reason})
             continue
         # worker wali row
         if w_map:
@@ -216,9 +225,18 @@ def parse_site_rows(rows, fallback_name="My site"):
                 "heat_illness": heat is True,
             })
         elif wname:
-            bad += 1
+            # worker ka naam hai par age galat — reason likh ke rakho
+            if age is None:
+                reason = "age missing or not a number"
+            elif not 14 <= age <= 80:
+                reason = "age must be 14-80"
+            else:
+                reason = "too many workers (max 200)"
+            bad_rows.append({"row": row_no, "text": ", ".join(body),
+                             "reason": reason})
     return {"name": name, "crew": crew, "task_types": task_types,
-            "task_hours": task_hours, "task_names": task_names, "bad": bad}
+            "task_hours": task_hours, "task_names": task_names,
+            "bad": len(bad_rows), "bad_rows": bad_rows}
 
 
 # file padho — CSV ya Excel, naam se site ka naam bhi lo
