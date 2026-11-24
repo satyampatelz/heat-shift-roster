@@ -19,7 +19,7 @@ from forecast import train_and_check
 from risk import score_workers
 from roster import old_roster, new_roster, what_changed, SLOTS
 from pdf_log import make_pdf
-from sitefile import read_site_file, SAMPLE_WORKERS, SAMPLE_TASKS
+from sitefile import read_site_file, tasks_note, SAMPLE_WORKERS, SAMPLE_TASKS
 
 # ---------------- colours — web page wali palette ----------------
 NAVY = "#173f63"
@@ -226,6 +226,10 @@ if "up_crew" not in st.session_state:
     st.session_state.up_crew = None
 if "up_tasks" not in st.session_state:
     st.session_state.up_tasks = None
+if "up_parsed_tasks" not in st.session_state:
+    st.session_state.up_parsed_tasks = None
+if "up_tasks_demo" not in st.session_state:
+    st.session_state.up_tasks_demo = False
 if "up_site" not in st.session_state:
     st.session_state.up_site = None
 if "up_status" not in st.session_state:
@@ -396,6 +400,8 @@ if st.session_state.show_upload:
     if st.session_state.up_site and st.button(T["demo_again"]):
         st.session_state.up_crew = None
         st.session_state.up_tasks = None
+        st.session_state.up_parsed_tasks = None
+        st.session_state.up_tasks_demo = False
         st.session_state.up_site = None
         st.session_state.up_status = ""
         st.session_state.up_file_name = ""
@@ -410,18 +416,29 @@ if st.session_state.show_upload:
             st.session_state.up_status = "No workers could be read from this file. Check the format above and try again."
             st.session_state.up_crew = None
             st.session_state.up_tasks = None
+            st.session_state.up_parsed_tasks = None
+            st.session_state.up_tasks_demo = False
             st.session_state.up_site = None
             st.session_state.up_bad_rows = parsed.get("bad_rows", [])
         else:
             st.session_state.up_crew = pd.DataFrame(parsed["crew"])
-            if len(parsed["task_names"]) >= 2:
-                st.session_state.up_tasks = pd.DataFrame({
+            # file se jo tasks mile wo alag rakho — echo ke liye
+            if parsed["task_names"]:
+                st.session_state.up_parsed_tasks = pd.DataFrame({
                     "task": parsed["task_names"],
                     "work_type": parsed["task_types"],
                     "hours": parsed["task_hours"],
                 })
             else:
+                st.session_state.up_parsed_tasks = pd.DataFrame(
+                    columns=["task", "work_type", "hours"])
+            # tasks kam ho to demo tasks use karo — par saaf batao, chupchaap nahi
+            if len(parsed["task_names"]) >= 2:
+                st.session_state.up_tasks = st.session_state.up_parsed_tasks.copy()
+                st.session_state.up_tasks_demo = False
+            else:
                 st.session_state.up_tasks = demo_tasks.copy()
+                st.session_state.up_tasks_demo = True
             st.session_state.up_site = parsed["name"]
             st.session_state.up_bad_rows = parsed.get("bad_rows", [])
             msg = (f'Loaded "{parsed["name"]}" — {len(parsed["crew"])} workers, '
@@ -432,9 +449,28 @@ if st.session_state.show_upload:
                         "always High risk, no heavy work at midday.")
             if parsed["bad"] > 0:
                 msg += f" {parsed['bad']} row(s) were skipped — they did not match the format."
+            note = tasks_note(parsed)
+            if note:
+                msg += " " + note
             st.session_state.up_status = msg
     if st.session_state.up_status:
         st.success(st.session_state.up_status)
+    # jo padha gaya wo dikhao — roster banne se pehle, taaki galti dikhe
+    if st.session_state.up_crew is not None:
+        n_parsed = len(st.session_state.up_parsed_tasks) if st.session_state.up_parsed_tasks is not None else 0
+        echo_title = (f"What we read from your file — "
+                      f"{len(st.session_state.up_crew)} workers, {n_parsed} task(s)")
+        with st.expander(echo_title):
+            st.write("**Workers**")
+            st.dataframe(st.session_state.up_crew, hide_index=True, use_container_width=True)
+            st.write("**Tasks**")
+            if n_parsed > 0:
+                st.dataframe(st.session_state.up_parsed_tasks, hide_index=True, use_container_width=True)
+            if st.session_state.up_tasks_demo:
+                st.warning("Tasks in the roster below are DEMO tasks — your file had too few tasks. "
+                           "Add tasks and upload again.")
+            else:
+                st.caption("Tasks in the roster below are from your file.")
     # kharab rows — kaunsi row, kya likha tha, kyu nahi chali
     if st.session_state.get("up_bad_rows"):
         st.warning(f"{len(st.session_state.up_bad_rows)} row(s) could not be read — fix them and upload again:")

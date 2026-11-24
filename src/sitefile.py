@@ -240,6 +240,22 @@ def parse_site_rows(rows, fallback_name="My site"):
 
 
 # file padho — CSV ya Excel, naam se site ka naam bhi lo
+# tasks kam ho to demo tasks use honge — ye baat saaf likho, chupchaap nahi
+MIN_TASKS = 2
+
+
+# tasks kam hain to note banao — demo tasks use honge, ye saaf dikhao
+def tasks_note(parsed):
+    n = len(parsed["task_names"])
+    if n >= MIN_TASKS:
+        return ""
+    if n == 0:
+        return ("No tasks found in your file — demo tasks are used for now. "
+                "Add a Task section and upload again.")
+    return (f"Only {n} task found in your file (need at least {MIN_TASKS}) — "
+            "demo tasks are used for now. Add more tasks and upload again.")
+
+
 def read_site_file(filename, data):
     # file ka naam saaf karo — site ka naam banega
     base = filename.rsplit(".", 1)[0].replace("_", " ").replace("-", " ").strip()

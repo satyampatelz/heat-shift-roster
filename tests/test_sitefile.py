@@ -4,7 +4,7 @@ import sys
 import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
-from sitefile import parse_csv_text, parse_site_rows
+from sitefile import parse_csv_text, parse_site_rows, tasks_note
 
 
 # sahi file — koi row kharab nahi
@@ -64,6 +64,49 @@ class TestBadRows(unittest.TestCase):
         raju = [b for b in out["bad_rows"] if "Raju" in b["text"]]
         self.assertEqual(len(raju), 1)
         self.assertEqual(raju[0]["row"], 3)
+
+
+# ek hi task — demo tasks use honge, note aana chahiye
+ONE_TASK = """Name,Age,Work Type,Experience,Daily Wage,Heat Illness Before
+Imran Ansari,36,heavy,experienced,650,no
+
+Task Name,Work Type,Hours
+Concrete pouring,heavy,4
+"""
+
+# koi task nahi — sirf workers
+NO_TASK = """Name,Age,Work Type,Experience,Daily Wage,Heat Illness Before
+Imran Ansari,36,heavy,experienced,650,no
+"""
+
+
+class TestTasksNote(unittest.TestCase):
+    def test_two_tasks_no_note(self):
+        out = parse_site_rows(parse_csv_text(GOOD))
+        self.assertEqual(tasks_note(out), "")
+
+    def test_one_task_gets_demo_note(self):
+        out = parse_site_rows(parse_csv_text(ONE_TASK))
+        self.assertEqual(len(out["task_names"]), 1)
+        note = tasks_note(out)
+        self.assertIn("Only 1 task", note)
+        self.assertIn("demo tasks", note)
+
+    def test_no_tasks_gets_demo_note(self):
+        out = parse_site_rows(parse_csv_text(NO_TASK))
+        self.assertEqual(len(out["task_names"]), 0)
+        note = tasks_note(out)
+        self.assertIn("No tasks found", note)
+        self.assertIn("demo tasks", note)
+
+    def test_parsed_data_matches_file(self):
+        # echo me jo dikhega wo file jaisa hi hona chahiye
+        out = parse_site_rows(parse_csv_text(GOOD))
+        self.assertEqual([w["name"] for w in out["crew"]],
+                         ["Imran Ansari", "Bhola Ram"])
+        self.assertEqual(out["task_names"],
+                         ["Concrete pouring", "Plaster"])
+        self.assertEqual(out["task_hours"], [4, 3])
 
 
 if __name__ == "__main__":
