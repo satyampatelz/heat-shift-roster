@@ -1,6 +1,15 @@
 # Heat-Shift Roster
 
+![Python 3.12](https://img.shields.io/badge/python-3.12-blue)
+![Tests 8/8 passing](https://img.shields.io/badge/tests-8%2F8_passing-brightgreen)
+![Cost ₹0](https://img.shields.io/badge/cost-%E2%82%B90-brightgreen)
+
 **One line:** Every morning, the construction site roster is rebuilt from real heat (WBGT) — heavy work in the cool hours, full daily wage protected, with a compliance log.
+
+## Demo video
+
+The demo video (in Sat's own voice) is not recorded yet — the link goes
+here as soon as he records it.
 
 ## How to run
 
