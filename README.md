@@ -24,6 +24,27 @@ The app opens at http://localhost:8501. On the first run it asks for an email �
 
 Default date is 29 May 2024 (the hottest day). Switch language (English / Hindi) at the top.
 
+## Sample site file
+
+Upload one CSV with workers first, a blank line, then tasks
+(`samples/1-sample-correct.csv`):
+
+| Name | Age | Work Type | Experience | Daily Wage | Heat Illness Before |
+| --- | --- | --- | --- | --- | --- |
+| Imran Ansari | 36 | heavy | experienced | 650 | no |
+| Bhola Ram | 54 | heavy | experienced | 700 | yes |
+| Chandan Kumar | 26 | light | new | 550 | no |
+
+| Task Name | Work Type | Hours |
+| --- | --- | --- |
+| Concrete pouring | heavy | 4 |
+| Plaster | light | 3 |
+
+Columns are read by name, so their order can change. Heat Illness
+Before is only `yes` / `no` — a `yes` worker is always High risk and
+never gets heavy afternoon work. Bad rows are shown with the reason,
+not skipped silently.
+
 ## What is real
 
 - **Weather — REAL:** Patna, May–June 2024, 1,464 hourly rows (`data/patna_weather_2024_may_june.csv`). Max temp 42.6°C, max WBGT 35.22°C on 29 May 2024, 12:00. Source: Open-Meteo archive, Patna (25.6, 85.1).
