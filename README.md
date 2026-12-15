@@ -27,7 +27,7 @@ Default date is 29 May 2024 (the hottest day). Switch language (English / Hindi)
 ## Sample site file
 
 Upload one CSV with workers first, a blank line, then tasks
-(`samples/1-sample-correct.csv`):
+([`samples/1-sample-correct.csv`](samples/1-sample-correct.csv)):
 
 | Name | Age | Work Type | Experience | Daily Wage | Heat Illness Before |
 | --- | --- | --- | --- | --- | --- |
@@ -47,7 +47,7 @@ not skipped silently.
 
 ## What is real
 
-- **Weather — REAL:** Patna, May–June 2024, 1,464 hourly rows (`data/patna_weather_2024_may_june.csv`). Max temp 42.6°C, max WBGT 35.22°C on 29 May 2024, 12:00. Source: Open-Meteo archive, Patna (25.6, 85.1).
+- **Weather — REAL:** Patna, May–June 2024, 1,464 hourly rows ([`data/patna_weather_2024_may_june.csv`](data/patna_weather_2024_may_june.csv)). Max temp 42.6°C, max WBGT 35.22°C on 29 May 2024, 12:00. Source: Open-Meteo archive, Patna (25.6, 85.1).
 - **WBGT formula — REAL:** WBGT = 0.7 × wet bulb + 0.2 × globe + 0.1 × air temp. Wet bulb uses the Stull formula, globe temp comes from solar radiation.
 - **ML forecast — REAL:** LightGBM predicts next-day hourly WBGT, trained on real weather. **MAE = 0.72°C** (last 7 days test, June 2024). Not a fake score.
 - **Roster optimiser — REAL:** PuLP (CBC solver). Heavy work only in cool slots (06–11, 16–20), 12–16 break, zero heavy work 11–12.
