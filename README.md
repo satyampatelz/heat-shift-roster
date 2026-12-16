@@ -43,7 +43,9 @@ Upload one CSV with workers first, a blank line, then tasks
 Columns are read by name, so their order can change. Heat Illness
 Before is only `yes` / `no` — a `yes` worker is always High risk and
 never gets heavy afternoon work. Bad rows are shown with the reason,
-not skipped silently.
+not skipped silently — for example a row like
+`Ramesh Kumar, , heavy, new, 600, no` is flagged
+"age missing or not a number" instead of being dropped.
 
 ## What is real
 
