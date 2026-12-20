@@ -24,6 +24,8 @@ The app opens at http://localhost:8501. On the first run it asks for an email â€
 
 Default date is 29 May 2024 (the hottest day). Switch language (English / Hindi) at the top.
 
+Run the tests with `python3 -m unittest discover -s tests` (8 tests).
+
 ## Sample site file
 
 Upload one CSV with workers first, a blank line, then tasks
