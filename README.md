@@ -1,7 +1,7 @@
 # Heat-Shift Roster
 
 ![Python 3.12](https://img.shields.io/badge/python-3.12-blue)
-![Tests 8/8 passing](https://img.shields.io/badge/tests-8%2F8_passing-brightgreen)
+![Tests 10/10 passing](https://img.shields.io/badge/tests-10%2F10_passing-brightgreen)
 ![Cost ₹0](https://img.shields.io/badge/cost-%E2%82%B90-brightgreen)
 
 **One line:** Every morning, the construction site roster is rebuilt from real heat (WBGT) — heavy work in the cool hours, full daily wage protected, with a compliance log.
@@ -24,7 +24,7 @@ The app opens at http://localhost:8501. On the first run it asks for an email �
 
 Default date is 29 May 2024 (the hottest day). Switch language (English / Hindi) at the top.
 
-Run the tests with `python3 -m unittest discover -s tests` (8 tests).
+Run the tests with `python3 -m unittest discover -s tests` (10 tests).
 
 ## Sample site file
 

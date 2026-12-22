@@ -109,5 +109,30 @@ class TestTasksNote(unittest.TestCase):
         self.assertEqual(out["task_hours"], [4, 3])
 
 
+# sirf header, koi worker nahi — crash nahi hona chahiye
+NO_WORKER = """Name,Age,Work Type,Experience,Daily Wage,Heat Illness Before
+"""
+
+# sirf tasks, koi worker nahi
+ONLY_TASKS = """Task Name,Work Type,Hours
+Plaster,light,3
+Painting,light,2
+"""
+
+
+class TestEmptyWorkers(unittest.TestCase):
+    def test_header_only_workers_no_crash(self):
+        # khali workers list — crew khali, koi bad row nahi
+        out = parse_site_rows(parse_csv_text(NO_WORKER))
+        self.assertEqual(out["crew"], [])
+        self.assertEqual(out["bad"], 0)
+
+    def test_only_tasks_no_workers_no_crash(self):
+        # workers nahi hain, par tasks sahi padhne chahiye
+        out = parse_site_rows(parse_csv_text(ONLY_TASKS))
+        self.assertEqual(out["crew"], [])
+        self.assertEqual(out["task_names"], ["Plaster", "Painting"])
+
+
 if __name__ == "__main__":
     unittest.main()
