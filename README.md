@@ -1,7 +1,7 @@
 # Heat-Shift Roster
 
 ![Python 3.12](https://img.shields.io/badge/python-3.12-blue)
-![Tests 11/11 passing](https://img.shields.io/badge/tests-11%2F11_passing-brightgreen)
+![Tests 12/12 passing](https://img.shields.io/badge/tests-12%2F12_passing-brightgreen)
 ![Cost ₹0](https://img.shields.io/badge/cost-%E2%82%B90-brightgreen)
 
 **One line:** Every morning, the construction site roster is rebuilt from real heat (WBGT) — heavy work in the cool hours, full daily wage protected, with a compliance log.

@@ -143,5 +143,13 @@ class TestCrewFields(unittest.TestCase):
         self.assertEqual(out["crew"][1]["heat_illness"], True)
 
 
+class TestTaskFields(unittest.TestCase):
+    def test_task_hours_are_numbers(self):
+        # task hours text nahi, number hone chahiye taaki roster jod sake
+        out = parse_site_rows(parse_csv_text(GOOD))
+        self.assertTrue(all(isinstance(h, int) for h in out["task_hours"]))
+        self.assertEqual(sum(out["task_hours"]), 7)
+
+
 if __name__ == "__main__":
     unittest.main()
