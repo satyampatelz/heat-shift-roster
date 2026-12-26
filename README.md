@@ -42,6 +42,8 @@ Upload one CSV with workers first, a blank line, then tasks
 | Concrete pouring | heavy | 4 |
 | Plaster | light | 3 |
 
+A file with only tasks (no workers) still parses the tasks and does not crash; the crew list simply stays empty.
+
 Daily Wage is in rupees per day — `650` means ₹650 for the full day.
 Columns are read by name, so their order can change. Heat Illness
 Before is only `yes` / `no` — a `yes` worker is always High risk and
