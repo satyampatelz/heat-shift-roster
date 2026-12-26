@@ -134,5 +134,14 @@ class TestEmptyWorkers(unittest.TestCase):
         self.assertEqual(out["task_names"], ["Plaster", "Painting"])
 
 
+class TestCrewFields(unittest.TestCase):
+    def test_wage_and_illness_are_parsed(self):
+        # wage number me, illness yes/no se True/False me aana chahiye
+        out = parse_site_rows(parse_csv_text(GOOD))
+        self.assertEqual(out["crew"][0]["daily_wage_rs"], 650)
+        self.assertEqual(out["crew"][0]["heat_illness"], False)
+        self.assertEqual(out["crew"][1]["heat_illness"], True)
+
+
 if __name__ == "__main__":
     unittest.main()
