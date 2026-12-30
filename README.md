@@ -44,6 +44,8 @@ Upload one CSV with workers first, a blank line, then tasks
 
 A file with only tasks (no workers) still parses the tasks and does not crash; the crew list simply stays empty.
 
+More samples to try: [`samples/2-sample-excel.xlsx`](samples/2-sample-excel.xlsx) (Excel), [`samples/3-sample-alag-format.csv`](samples/3-sample-alag-format.csv) (columns in a different order), and [`samples/4-sample-bigger.csv`](samples/4-sample-bigger.csv) (12 workers, 8 tasks).
+
 Daily Wage is in rupees per day — `650` means ₹650 for the full day.
 Columns are read by name, so their order can change. Heat Illness
 Before is only `yes` / `no` — a `yes` worker is always High risk and
