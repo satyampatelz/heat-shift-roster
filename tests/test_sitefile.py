@@ -151,5 +151,21 @@ class TestTaskFields(unittest.TestCase):
         self.assertEqual(sum(out["task_hours"]), 7)
 
 
+# Hindi me haan/na likha ho to bhi illness sahi padhna chahiye
+HINDI_ILLNESS = """Name,Age,Work Type,Experience,Daily Wage,Heat Illness Before
+Imran Ansari,36,heavy,experienced,650,haan
+Bhola Ram,54,heavy,experienced,700,na
+"""
+
+
+class TestHindiIllness(unittest.TestCase):
+    def test_haan_na_illness_is_parsed(self):
+        # haan matlab pehle heat illness hua tha, na matlab nahi hua
+        out = parse_site_rows(parse_csv_text(HINDI_ILLNESS))
+        self.assertEqual(out["bad"], 0)
+        self.assertEqual(out["crew"][0]["heat_illness"], True)
+        self.assertEqual(out["crew"][1]["heat_illness"], False)
+
+
 if __name__ == "__main__":
     unittest.main()
